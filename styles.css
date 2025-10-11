@@ -1,0 +1,141 @@
+html, body{
+    margin: 0px;
+    padding: 0px;
+    height: 100%;
+}
+body{
+    font-family: Georgia, sans-serif;
+    font-weight: 400;
+    display: flex;
+    flex: 1;
+    justify-content: space-between;
+    flex-direction: column;
+    min-width: 524px;
+}
+.header{
+    background-color: #19171e;
+    padding: 0px 72px;
+}
+.main{    
+    background-color: #2F2B38;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    flex: 1;
+}
+footer{
+    background-color: #19171e;
+}
+.page-header{
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+}
+.page-footer{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: #E8E6E3;
+    padding: 30px;
+}
+.link{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 26px;
+    
+}
+a {
+    color: #E8E6E3;
+    font-size: 18px;
+    text-decoration: none;
+}
+a:hover{
+    color: #F84982;
+}
+.welcome-player{
+    padding: 30px;
+    min-height: 150px;
+    color: #E8E6E3;
+    text-align: center; 
+    line-height: 30px;
+    box-sizing: border-box;
+}
+
+.btn {
+    width: 112px;
+    height: 48px;
+    margin: 16px;
+    padding: 12px;
+    border-radius: 12px;
+    font-weight: bold;
+    background-color: #F84982;
+    border-style: none;
+    cursor: pointer;
+}
+.animation-box {
+    border: 2px solid #F84982;
+    border-radius: 10px;
+    width: 500px;
+    height: 250px;
+    margin: 30px;
+    display: flex;
+}
+#box-left, #box-right {
+    width: 250px;
+    height: 250px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+.fist-img {
+    max-height: 120px;
+}
+.names {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-around;
+    width: 500px;
+    margin-bottom: 64px;
+}
+/* header logo rules logo */
+.dropdown {
+    position: relative;
+    display: inline-block;
+}
+.drop-content {
+    display: none;
+    position: absolute;
+    min-width: 160px;
+    z-index: 1;
+    background-color: #292531;
+    color: #E8E6E3;
+    text-align: center;
+    font-size: 14px;
+    margin-top: 20px;
+    padding: 12px;
+    border-radius: 10px;
+    border-style: solid;
+    border-width: 2px;
+    border-color: #F84982;
+}
+.dropdown:hover .drop-content {
+  display: block;
+}
+
+/* IDs */
+
+#header-logo {
+    max-width: 95px;
+    max-height: 95px;
+    flex-shrink: 0;
+    cursor: pointer;
+    padding: 12px;
+}
+
+#scoreboard {
+    margin: 30px 30px 0px 30px;
+    color: #E8E6E3;
+}
+
+

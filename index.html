@@ -1,11 +1,71 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Rock Paper Scissors</title>
+    <link rel="stylesheet" href="styles.css">
+    
 </head>
+
 <body>
-    <script src="script.js"></script>
+    <header class="header">
+        <div class="page-header">
+            <a href="index.html"><img src="images/rps-logo.png" alt="RPS Logo" id = header-logo></a>
+            <div class="link">
+                <div class="dropdown">
+                    <a class="drop-link" href="#" onclick="return false">Game Rules</a>
+                    <div class="drop-content">
+                        <div>
+                            Rock Paper Scissors is a two-player game where players
+                            simultaneously choose one of three hand signals: rock (a fist), paper (a flat hand),
+                            or scissors (two fingers extended). The winner is determined by
+                            the rules: rock crushes scissors, scissors cuts paper, and paper
+                            covers rock. If both players choose the same signal, it's a tie and the round
+                            is replayed.
+                        </div>
+                    </div>
+                </div>
+                <a href="https://github.com/NIkkodev-1/Rock-Paper-Scissors">Git Hub</a>
+            </div>
+        </div>
+    </header>
+    <div class="main">
+        <div class="welcome-player">
+            Welcome to the game of Rock Paper Scissors!
+            <br>First to score 5 points wins the Match!<br>Best of Luck!!
+            <h3>Choose your weapon warrior :)</h3>
+        </div>
+        <div class="buttons">
+            <button class="btn" id="rock-btn">ROCK</button>
+            <button class="btn" id="paper-btn">PAPER</button>
+            <button class="btn" id="scissors-btn">SCISSORS</button>
+        </div>
+
+        <!-- SCORE -->
+        <div id="scoreboard">SCORE</div>
+
+        <!-- PLAYING BOX FOR HAND MOVEMENT -->
+        <div class="animation-box">
+            <div id="box-left">
+                <img src="images/rock.png" alt="" class="fist-img">
+            </div>
+            <div id="box-right">
+                <img src="images/rock-inv.png" alt="" class="fist-img">
+            </div>
+        </div>
+        <!-- TILL HERE -->
+         
+        <div class="names">
+            <div>YOU</div>
+            <div>COMPUTER</div>
+        </div>
+    </div>
+    <footer>
+        <div class="page-footer">Copyright © NIkkodev-1 for The Odin Project 2025</div>
+    </footer>
+<script src="script.js"></script>
 </body>
+
 </html>

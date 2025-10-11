@@ -1,68 +1,150 @@
+let computerSelection;
+let humanSelection;
 let humanScore = 0;
 let computerScore = 0;
-let roundWinner = ''
-playGame();
 
-function getRandomInt(min, max) {
-  return Math.floor(Math.random() * (max - min + 1)) + min;
-}
-   function getComputerChoice() {
+function getComputerChoice() {
   const choices = ["ROCK", "PAPER", "SCISSORS"];
-  let randIndex = getRandomInt(0, 2);
-   return (choices[randIndex]);
+  computerSelection = choices[Math.floor(Math.random() * choices.length)]
 }
 
-function getHumanChoice() {
-    let move = prompt("what's your move(Rock, Paper, Scissors): ");
-    if (!move) return null;
-    move = move.toUpperCase();
-    return move;
-}
-function playRound(humanSelection, computerSelection){
-    console.log(`You chose: ${humanSelection}`);
-    console.log(`Computer chose: ${computerSelection}`);
-
-    if (humanSelection === computerSelection) {
-        roundWinner = 'tie';
-        console.log("It's a tie!")
-    }
-    if(
-      (humanSelection === 'ROCK' && computerSelection === 'SCISSOR' ) ||
-      (humanSelection === 'SCISSOR' && computerSelection === 'PAPER') ||
-      (humanSelection === 'PAPER' && computerSelection === 'ROCK')
-    ){
-        humanScore++;
-        roundWinner = 'player'
-        console.log("You win this round!");
-    }
-    if (
-    (computerSelection === 'ROCK' && humanSelection === 'SCISSORS') ||
-    (computerSelection === 'SCISSORS' && humanSelection === 'PAPER') ||
-    (computerSelection === 'PAPER' && humanSelection === 'ROCK')
-  ) {
-    computerScore++
-    roundWinner = 'computer'
-    console.log("Computer wins this round!");
+function playRound() {
+  if (humanSelection === computerSelection) {
+    roundWinner = 'tie';
+    narratorText.innerText = "It's a Tie.";
+    checkWinner();
   }
-  console.log(`Score - You: ${humanScore} | Computer: ${computerScore}`);
-  console.log('----------------------------');
+  else if ((humanSelection === 'SCISSORS' && computerSelection === 'ROCK')) {
+    narratorText.innerText = "Computer won.\nRock beats scissors. "
+    ++computerScore;
+    checkWinner();
+  }
+  else if ((humanSelection === 'PAPER' && computerSelection === 'SCISSORS')) {
+    narratorText.innerText = "Computer won.\nScissors beats paper. "
+    ++computerScore;
+    checkWinner();
+  }
+  else if ((humanSelection === 'ROCK' && computerSelection === 'PAPER')) {
+    narratorText.innerText = "Computer won.\nPaper beats rock. "
+    ++computerScore;
+    checkWinner();
+  }
+  else if ((humanSelection === 'SCISSORS' && computerSelection === 'PAPER')) {
+    narratorText.innerText = "You won.\nScissors beats paper. "
+    ++humanScore;
+    checkWinner();
+  }
+  else if ((humanSelection === 'PAPER' && computerSelection === 'ROCK')) {
+    narratorText.innerText = "You won.\nPaper beats rock. "
+    ++humanScore;
+    checkWinner();
+  }
+  else if ((humanSelection === 'ROCK' && computerSelection === 'SCISSORS')) {
+    narratorText.innerText = "You won.\nRock beats scissors. "
+    ++humanScore;
+    checkWinner();
+  }
+  else {
+    narratorText.innerText = "Something seems wrong.";
+  }
 }
-function playGame(){
-    for (let i = 0; i < 5; i++){
-    let humanSelection = getHumanChoice();
-    if(humanSelection === null){
-        console.log("Game cancelled by user.");
-        return;
+
+// function to check winner
+function checkWinner() {
+  if (humanScore < 5 && computerScore < 5) {
+  }else {
+      declareWinner();
+      humanScore = 0;
+      computerScore = 0;
     }
-    let computerSelection = getComputerChoice();
-        playRound(humanSelection, computerSelection);
+  }
+
+// function to declare winner
+function declareWinner() {
+  if (humanScore === 5) {
+    narratorText.innerText = "You won the game!!\nHope you Enjoyed!";
+  } else if (computerScore === 5) {
+    narratorText.innerText = "You lost the game..\nBut don't lose hope\nLet's play another round.";
+  }
 }
-         console.log("Final Results:");
-  if (humanScore > computerScore) {
-    console.log("🎉 You won the game!");
-  } else if (humanScore < computerScore) {
-    console.log("😢 Computer won the game.");
+
+//function to update score after each round
+function updateScore() {
+  score.innerText = `YOUR SCORE: ${humanScore} COMPUTER SCORE: ${computerScore}`
+}
+
+//Event listeners
+const rockBtn = document.querySelector("#rock-btn"); 
+const paperBtn = document.querySelector("#paper-btn"); 
+const scissorsBtn = document.querySelector("#scissors-btn"); 
+const score = document.querySelector("#scoreboard");
+updateScore();
+const narratorText = document.querySelector(".welcome-player");
+
+rockBtn.addEventListener('click', function() {
+  getComputerChoice();
+  humanSelection = "ROCK";
+  playRound();
+  updateScore();
+});
+
+paperBtn.addEventListener('click', function(){
+  getComputerChoice();
+  humanSelection = "PAPER";
+  playRound();
+  updateScore();
+})
+
+scissorsBtn.addEventListener('click', function(){
+  getComputerChoice();
+  humanSelection = "SCISSORS";
+  playRound();
+  updateScore();
+})
+
+// HAND ANIMATION
+const images = document.querySelectorAll(".fist-img");
+const leftFist = images.item(0);
+const rightFist = images.item(1);
+
+rockBtn.addEventListener('click', function(){
+  revealLeft();
+  revealRight();
+});
+
+paperBtn.addEventListener('click', function(){
+  revealLeft();
+  revealRight();
+});
+
+scissorsBtn.addEventListener('click', function(){
+  revealLeft();
+  revealRight();
+});
+
+function revealLeft(){
+  if (humanSelection === "ROCK"){
+    leftFist.src = "images/rock.png";
+  }
+  else if(humanSelection === "PAPER"){
+    leftFist.src = "images/paper.png";
+  }
+  else if(humanSelection === "SCISSORS"){
+    leftFist.src = "images/scissors.png";
   } else {
-    console.log("🤝 It's a tie!");
+    console.log("ERROR IS GENRATED");
   }
 }
+function revealRight(){
+  if (computerSelection === "ROCK"){
+    rightFist.src = "images/rock-inv.png";
+  }
+  else if(computerSelection === "PAPER"){
+    rightFist.src = "images/paper-inv.png";
+  }
+  else if(computerSelection === "SCISSORS"){
+    rightFist.src = "images/scissors-inv.png";
+  }  else {
+    console.log("ERROR IS GENRATED");
+  }
+};
